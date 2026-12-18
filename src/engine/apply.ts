@@ -11,17 +11,7 @@ export function applyMemory(
   const normalizedInvoice = { ...invoice.fields };
 
   // 1. Apply learned vendor memories
-  for (const mem of memories) {
-    if (mem.confidence >= 0.75) {
-      normalizedInvoice[mem.key] = mem.value;
-      proposedCorrections.push(
-        `Filled ${mem.key} using learned vendor pattern`
-      );
-      reasoning += `Applied learned vendor memory for ${mem.key} (confidence ${mem.confidence}). `;
-    } else {
-      reasoning += `Skipped low-confidence memory for ${mem.key} (confidence ${mem.confidence}). `;
-    }
-  }
+
 
   // 2. Parts AG VAT logic
   if (
